@@ -22,10 +22,6 @@ public class EmployeeServiceImpl implements EmployeeService {
 	@Override
 	public List<Employee> searchEmployee(int employeeId) {
 
-		List<Employee> employeeList=null;
-		
-		employeeList= employeeDao.searchEmployee(employeeId);
-		
-		return null;
+		return employeeDao.searchEmployee(employeeId);
 	}
 }

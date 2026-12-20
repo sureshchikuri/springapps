@@ -10,7 +10,7 @@ import com.dao.UserDao;
 import com.entity.UserEntity;
 
 @Service
-public class UserManagerImpl implements UserDao {
+public class UserManagerImpl implements UserManager {
 
 	@Autowired
 	private UserDao userDao;
@@ -41,11 +41,4 @@ public class UserManagerImpl implements UserDao {
 		userDao.persistUser(user);
 
 	}
-
-	@Override
-	public UserEntity getUser(String userName, String password) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 }

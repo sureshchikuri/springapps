@@ -30,7 +30,7 @@ public class HelloController {
     	String name=request.getParameter("name");
     	String dept=request.getParameter("dept");
     	
-    	if(name==null || name==""){
+    	if(name == null || name.trim().isEmpty()){
     		name="world";
     	}
     	

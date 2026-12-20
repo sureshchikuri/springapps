@@ -56,20 +56,14 @@ public class EmployeeController extends SimpleFormController {
 
 		EmployeeCommand employeeCommand = (EmployeeCommand) command;
 		Employee employee = new Employee();
-		Employee manager = new Employee();
-
 		BeanUtils.copyProperties(employee, employeeCommand);
-
-		if (employeeCommand.getManager().equals("")) {
-			employeeCommand.setManager("0");
-		}
-
-		manager.setEmployeeId(Integer.parseInt(employeeCommand.getManager()));
-		employee.setEmployee(manager);
-
-		String status = null;
-		employeeService.create(employee);
-		status = "Employee created Successfully";
+        String managerId = employeeCommand.getManager();
+        if (managerId != null && !managerId.trim().isEmpty()) {
+            Employee manager = new Employee();
+            manager.setEmployeeId(Integer.valueOf(managerId.trim()));
+            employee.setEmployee(manager);
+        }
+        employeeService.create(employee);
 
 		return new ModelAndView("success", "employeeCommand", command);
 	}

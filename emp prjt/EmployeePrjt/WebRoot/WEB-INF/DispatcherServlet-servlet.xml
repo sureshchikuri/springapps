@@ -32,9 +32,14 @@
 		<property name="mappingResources">
 			<list>
 				<value>
-					com/gsb/employee/mappings/Employee.hbm.xml
+					com/gsb/employee/model/Employee.hbm.xml
 				</value>
 				<value>
 					com/gsb/employee/lovMappings/PropertiesLov.hbm.xml
 				</value></list>
-		</property></bean></beans>
+		</property></bean>
+    <bean name="/BaseLayoutEmployeeController.spr"
+          class="com.gsb.employee.layot.controller.BaseLayoutEmployeeController">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+</beans>

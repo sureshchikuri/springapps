@@ -9,7 +9,7 @@
 			<column name="EMP_ID" precision="5" scale="0" />
 			<generator class="assigned" />
 		</id>
-		<many-to-one name="employee" class="com.gsb.employee.mappings.Employee"
+		<many-to-one name="employee" class="com.gsb.employee.model.Employee"
 			fetch="select">
 			<column name="MANAGER" precision="5" scale="0" />
 		</many-to-one>

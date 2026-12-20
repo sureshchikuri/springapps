@@ -81,12 +81,21 @@ public class UserController {
 		return null;
 	}
 
-	@RequestMapping(value="/user/logi",method=RequestMethod.POST)
+	@RequestMapping(value="/user/login",method=RequestMethod.POST)
 	public String login(HttpServletRequest request) {
 
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-		UserEntity user = userManager.login(username, password);
+		if (username == null || username.trim().isEmpty() || password == null || password.isEmpty()) {
+            return "redirect:/Unauthorized.jsp";
+        }
+        UserEntity user = userManager.login(username, password);
+        if (user == null) {
+            return "redirect:/Unauthorized.jsp";
+        }
+        if (request.getSession(false) != null) {
+            request.getSession(false).invalidate();
+        }
 
 		request.getSession().setAttribute("user", user);
 		return "redirect:/welcome.jsp";

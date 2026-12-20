@@ -34,30 +34,23 @@
 	</bean>
 
 
-	<!--
-		<bean id="handlerMapping"
-		class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
-		<property name="urlMap"> <map> <entry key="/employeeController.spr">
-		<value>employeeController</value> </entry> </map> </property> </bean>
+	
 
-		<bean id="employeeController"
-		class="com.vcs.controller.EmployeeController"> <property
-		name="commandName"> <value>employeeCommand</value> </property>
-		<property name="formView"> </property> </bean> <bean id="viewResolver"
-		class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-		<property name="prefix"> <value>/</value> </property> <property
-		name="suffix"> <value>.jsp</value> </property> </bean>
-	-->
-
-	<bean id="employeeServiceTarget" class="com.vcs.service.EmployeeServiceImpl">
-		<property name="employeeDao"></property>
+	<bean id="workStationDao" class="com.vcs.dao.WorkStationDaoImpl">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+    <bean id="workStationService" class="com.vcs.service.WorkStationServiceImpl">
+        <property name="workStationDao" ref="workStationDao"/>
+    </bean>
+    <bean id="employeeServiceTarget" class="com.vcs.service.EmployeeServiceImpl">
+		<property name="employeeDao" ref="employeeDao"/>
 	</bean>
 	<bean id="employeeDao" class="com.vcs.dao.EmployeeDaoImpl">
-		<property name="sessionFactory"></property>
+		<property name="sessionFactory" ref="sessionFactory"/>
 	</bean>
 	<bean id="hibernateTransactionManager"
 		class="org.springframework.orm.hibernate3.HibernateTransactionManager">
-		<property name="sessionFactory"></property>
+		<property name="sessionFactory" ref="sessionFactory"/>
 	</bean>
 
 
@@ -73,7 +66,8 @@
 
 		<property name="transactionAttributes">
 			<props>
-				<prop key="create*">PROPAGATION_REQUIRED</prop>
+				<prop key="search*">PROPAGATION_REQUIRED,readOnly</prop>
+                <prop key="create*">PROPAGATION_REQUIRED</prop>
 			</props>
 		</property>
 
