@@ -1,0 +1,14 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.vcs.examples</groupId>
+    <artifactId>springapps</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+  <artifactId>CommonDbUtilsApp</artifactId>
+  <packaging>jar</packaging>
+  <dependencies>
+
+  </dependencies>
+</project>

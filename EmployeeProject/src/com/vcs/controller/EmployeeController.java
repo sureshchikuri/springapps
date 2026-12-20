@@ -9,7 +9,7 @@ import org.springframework.validation.BindException;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.SimpleFormController;
 
-import com.sun.org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.beanutils.BeanUtils;
 import com.vcs.hibernate.Workstationlov;
 import com.vcs.model.Employee;
 import com.vcs.model.EmployeeCommand;

@@ -11,7 +11,6 @@ import com.gsb.employee.model.Employee;
 public class EmployeeServiceImpl implements EmployeeService {
 
 	private EmployeeDao employeeDao;
-	String status;
 
 	public void setEmployeeDao(EmployeeDao employeeDao) {
 		this.employeeDao = employeeDao;
@@ -24,10 +23,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 			employeeDao.insertEmployee(employee);
 		} catch (EmployeeDaoException ede) {
-			throws new EmployeeServiceException("serviceerror",ede);
+			throw new EmployeeServiceException("serviceerror",ede);
 		}
-		status=EmployeeConstants.EMPLOYEE_INSERT_SUCCESS;
-		return status;
+		return EmployeeConstants.EMPLOYEE_INSERT_SUCCESS;
 
 	}
 

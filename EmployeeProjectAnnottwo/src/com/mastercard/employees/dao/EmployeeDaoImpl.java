@@ -41,9 +41,9 @@ public class EmployeeDaoImpl extends CustomHibernateDaoSupport implements
 
 		Employee1 employee1 = null;
 
-		employee1 = getHibernateTemplate().execute(new HibernateCallback() {
+		employee1 = getHibernateTemplate().execute(new HibernateCallback<Employee1>() {
 
-			public Object doInHibernate(Session session) {
+			public Employee1 doInHibernate(Session session) {
 				Employee1 employee1 = null;
 				final Criteria criteria = session.createCriteria(
 						Employee1.class).add(Restrictions.eq("empId", empId));
@@ -68,9 +68,9 @@ public class EmployeeDaoImpl extends CustomHibernateDaoSupport implements
 
 		Employee1 employee1 = null;
 
-		employee1 = getHibernateTemplate().execute(new HibernateCallback() {
+		employee1 = getHibernateTemplate().execute(new HibernateCallback<Employee1>() {
 
-			public Object doInHibernate(Session session) {
+			public Employee1 doInHibernate(Session session) {
 				Employee1 employee1 = null;
 				final Criteria criteria = session
 						.createCriteria(Employee1.class)
