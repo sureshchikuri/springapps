@@ -39,14 +39,14 @@ public class RoleEntity implements java.io.Serializable {
 
 	@ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinTable(name = "role_permissions", joinColumns = { @JoinColumn(name = "ROLE_ID") }, inverseJoinColumns = { @JoinColumn(name = "PERMISSION_ID") })
-	private Set<PermissionEntity> Permissions = new HashSet<PermissionEntity>();
+	private Set<PermissionEntity> permissions = new HashSet<PermissionEntity>();
 
 	public Set<PermissionEntity> getPermissions() {
-		return Permissions;
+		return permissions;
 	}
 
 	public void setPermissions(Set<PermissionEntity> permissions) {
-		Permissions = permissions;
+		this.permissions = permissions;
 	}
 
 	@ManyToMany(mappedBy = "roles")
@@ -69,7 +69,7 @@ public class RoleEntity implements java.io.Serializable {
 	}
 
 	public void addPermission(PermissionEntity permission){
-		this.Permissions.add(permission);
+		this.permissions.add(permission);
 	}
 
 	public void setUsers(Set<UserEntity> users) {
@@ -89,12 +89,12 @@ public class RoleEntity implements java.io.Serializable {
 	}
 	
 	public boolean hasPermission(String operationName){
-		return Permissions.contains(operationName);
+		return permissions.contains(operationName);
 	}
 	
 	@Override
 	public String toString() {
 		// TODO Auto-generated method stub
-		return rName+":"+Permissions;
+		return rName+":"+permissions;
 	}
 }

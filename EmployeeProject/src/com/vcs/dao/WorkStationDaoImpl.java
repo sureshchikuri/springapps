@@ -13,21 +13,17 @@ public class WorkStationDaoImpl extends HibernateDaoSupport implements
 	@Override
 	public List getTypeList(Workstationlov workstationlov) {
 
-		List typeList = null;
-		typeList = getSession().createCriteria(Workstationlov.class).add(
-				Restrictions.eq("type", "ws_type")).list();
-
-		return typeList;
+		return getHibernateTemplate().findByCriteria(
+                org.hibernate.criterion.DetachedCriteria.forClass(Workstationlov.class)
+                        .add(Restrictions.eq("type", "ws_type")));
 	}
 
 	@Override
 	public List getCommonList(Workstationlov workstationlov) {
 
-		List commonList = null;
-		commonList = getSession().createCriteria(Workstationlov.class).add(
-				Restrictions.eq("type", "YN")).list();
-
-		return commonList;
+		return getHibernateTemplate().findByCriteria(
+                org.hibernate.criterion.DetachedCriteria.forClass(Workstationlov.class)
+                        .add(Restrictions.eq("type", "YN")));
 	}
 
 }
