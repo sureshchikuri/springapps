@@ -16,10 +16,12 @@ public class EmployeeDaoImpl extends HibernateDaoSupport implements EmployeeDao 
 	@Override
 	public void insertEmployee(Employee employee) {
 		
-		getSession().save(employee);
+		try {
+			getSession().save(employee);
 
-	}catch (HibernateException  he) {
-		throw new EmployeeDaoException("DaoException",he);
+		} catch (HibernateException he) {
+			throw new EmployeeDaoException("DaoException", he);
+		}
 	}
 
 	@Override
@@ -37,24 +39,24 @@ public class EmployeeDaoImpl extends HibernateDaoSupport implements EmployeeDao 
 		try{
 			Criteria criteria=getSession().createCriteria(Employee.class);
 			
-			if(isActive!=""){
+			if (isActive != null && !isActive.isEmpty()){
 				criteria.add(Restrictions.eq("isActive", isActive));
 			}
 			
-			if(firstName!=""){
+			if (firstName != null && !firstName.isEmpty()){
 				criteria.add(Restrictions.eq("firstName", firstName));
 			}
 			
-			if(lastName!=""){
+			if (lastName != null && !lastName.isEmpty()){
 				criteria.add(Restrictions.eq("lastName", lastName));
 			}
-			if(email!=""){
+			if (email != null && !email.isEmpty()){
 				criteria.add(Restrictions.eq("email", email));
 			}
-			if(mobile!=""){
+			if (mobile != null){
 				criteria.add(Restrictions.eq("mobile", mobile));
 			}
-			if(employeeId!=""){
+			if (employeeId != null){
 				criteria.add(Restrictions.idEq(employeeId));
 			}
 			employeeList=criteria.list();
@@ -70,8 +72,8 @@ public class EmployeeDaoImpl extends HibernateDaoSupport implements EmployeeDao 
 		List<Integer> managerList=null;
 		try {
 			Criteria criteria=getSession().createCriteria(Employee.class);
-		criteria.add(Restrictions.eq("Employee.Ismanager", Ismanager));
-		criteria.setProjection(Projections.property("Ismanager"));
+		criteria.add(Restrictions.eq("isManager", Ismanager));
+		criteria.setProjection(Projections.property("employeeId"));
 		managerList=criteria.list();
 		} catch (HibernateException he) {
 			throw new EmployeeDaoException("error",he);
